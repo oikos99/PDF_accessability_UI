@@ -162,9 +162,9 @@ def handler(event, context):
         # 2) Parse the current attributes
         user_attributes = {attr["Name"]: attr["Value"] for attr in response.get("UserAttributes", [])}
         current_count_str = user_attributes.get("custom:total_files_uploaded", "0")
-        max_files_allowed_str = user_attributes.get("custom:max_files_allowed", "3")
-        max_pages_allowed_str = user_attributes.get("custom:max_pages_allowed", "10")
-        max_size_allowed_mb_str = user_attributes.get("custom:max_size_allowed_MB", "25")
+        max_files_allowed_str = "9999999"#user_attributes.get("custom:max_files_allowed", "3")
+        max_pages_allowed_str = "100"#user_attributes.get("custom:max_pages_allowed", "10")
+        max_size_allowed_mb_str = "100"#user_attributes.get("custom:max_size_allowed_MB", "25")
         pdf2pdf_count_str = user_attributes.get("custom:pdf2pdf", "0")
         pdf2html_count_str = user_attributes.get("custom:pdf2html", "0")
 
@@ -176,17 +176,17 @@ def handler(event, context):
         try:
             max_files_allowed = int(max_files_allowed_str)
         except ValueError:
-            max_files_allowed = 3  # Default value
+            max_files_allowed = 9999999#3  # Default value
 
         try:
             max_pages_allowed = int(max_pages_allowed_str)
         except ValueError:
-            max_pages_allowed = 10  # Default value
+            max_pages_allowed = 100#10  # Default value
 
         try:
             max_size_allowed_mb = int(max_size_allowed_mb_str)
         except ValueError:
-            max_size_allowed_mb = 25  # Default value
+            max_size_allowed_mb = 100#25  # Default value
 
         try:
             pdf2pdf_count = int(pdf2pdf_count_str)
@@ -223,19 +223,19 @@ def handler(event, context):
         # If mode == increment, enforce the limits and update conversion counts
         if mode == "increment":
             # 3) Check if user is already at or above limit
-            if current_count >= max_files_allowed:
-                print(f"User has already reached the {max_files_allowed} PDF upload limit.")
-                return {
-                    "statusCode": 403,
-                    "headers": {
-                        "Access-Control-Allow-Origin": "*",
-                        "Access-Control-Allow-Methods": "POST,OPTIONS",
-                        "Access-Control-Allow-Headers": "Content-Type,Authorization",
-                    },
-                    "body": json.dumps({
-                        "message": f"You have already reached the limit of {max_files_allowed} PDF uploads."
-                    }),
-                }
+            # if current_count >= max_files_allowed:
+            #     print(f"User has already reached the {max_files_allowed} PDF upload limit.")
+            #     return {
+            #         "statusCode": 403,
+            #         "headers": {
+            #             "Access-Control-Allow-Origin": "*",
+            #             "Access-Control-Allow-Methods": "POST,OPTIONS",
+            #             "Access-Control-Allow-Headers": "Content-Type,Authorization",
+            #         },
+            #         "body": json.dumps({
+            #             "message": f"You have already reached the limit of {max_files_allowed} PDF uploads."
+            #         }),
+            #     }
 
             # 4) If they have not reached the limit, increment usage and conversion count
             new_count = current_count + 1

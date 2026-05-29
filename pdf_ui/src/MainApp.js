@@ -34,9 +34,9 @@ function MainApp({ isLoggingOut, setIsLoggingOut }) {
   const [usageCount, setUsageCount] = useState(0);
   const [pdf2pdfCount, setPdf2pdfCount] = useState(0);
   const [pdf2htmlCount, setPdf2htmlCount] = useState(0);
-  const [maxFilesAllowed, setMaxFilesAllowed] = useState(3); // Default value
-  const [maxPagesAllowed, setMaxPagesAllowed] = useState(10); // Default value
-  const [maxSizeAllowedMB, setMaxSizeAllowedMB] = useState(25); // Default value
+  const [maxFilesAllowed, setMaxFilesAllowed] = useState(9999999); // Default value
+  const [maxPagesAllowed, setMaxPagesAllowed] = useState(100); // Default value
+  const [maxSizeAllowedMB, setMaxSizeAllowedMB] = useState(100); // Default value
   const [loadingUsage, setLoadingUsage] = useState(false);
   const [usageError, setUsageError] = useState('');
 
@@ -137,9 +137,12 @@ function MainApp({ isLoggingOut, setIsLoggingOut }) {
       const customMaxPages = profile['custom:max_pages_allowed'];
       const customMaxSizeMB = profile['custom:max_size_allowed_MB'];
       // console.log('Custom limits:', customMaxFiles, customMaxPages, customMaxSizeMB);
-      if (customMaxFiles) setMaxFilesAllowed(parseInt(customMaxFiles, 10));
-      if (customMaxPages) setMaxPagesAllowed(parseInt(customMaxPages, 10));
-      if (customMaxSizeMB) setMaxSizeAllowedMB(parseInt(customMaxSizeMB, 10));
+      // if (customMaxFiles) setMaxFilesAllowed(parseInt(customMaxFiles, 10));
+      // if (customMaxPages) setMaxPagesAllowed(parseInt(customMaxPages, 10));
+      // if (customMaxSizeMB) setMaxSizeAllowedMB(parseInt(customMaxSizeMB, 10));
+      setMaxFilesAllowed(9999999);
+      setMaxPagesAllowed(100);
+      setMaxSizeAllowedMB(100);
     }
   }, [auth.isAuthenticated, auth.user]);
 

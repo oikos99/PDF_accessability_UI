@@ -156,7 +156,7 @@ function Header({ handleSignOut, usageCount, maxFilesAllowed, refreshUsage, usag
                   ? 'Checking usage...'
                   : usageError
                     ? `Error: ${usageError}`
-                    : `Used: ${formatNumber(usageCount)} / ${formatNumber(maxFilesAllowed)}`}
+                    : `Processed: ${formatNumber(usageCount)}`}
               </Typography>
               
               {!usageError && !loadingUsage && (
@@ -247,7 +247,7 @@ function Header({ handleSignOut, usageCount, maxFilesAllowed, refreshUsage, usag
                 ? 'Checking usage...'
                 : usageError
                   ? `Error: ${usageError}`
-                  : `Used: ${formatNumber(usageCount)} / ${formatNumber(maxFilesAllowed)}`}
+                  : `Processed: ${formatNumber(usageCount)}`}
             </Typography>
             
             {!usageError && !loadingUsage && (

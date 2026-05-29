@@ -192,11 +192,11 @@ function UploadSection({ onUploadComplete, awsCredentials, currentUsage, maxFile
     }
 
     // **2. Check if user has reached the upload limit**
-    if (currentUsage >= maxFilesAllowed) {
-      setErrorMessage('You have reached your upload limit. Please contact support for further assistance.');
-      setOpenSnackbar(true);
-      return;
-    }
+    // if (currentUsage >= maxFilesAllowed) {
+    //   setErrorMessage('You have reached your upload limit. Please contact support for further assistance.');
+    //   setOpenSnackbar(true);
+    //   return;
+    // }
 
     // **3. Basic Guards**
     if (!file) {

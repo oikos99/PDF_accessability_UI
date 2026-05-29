@@ -21,23 +21,23 @@ GROUP_LIMITS = {
     'DefaultUsers': {
         # 'custom:first_sign_in': 'true',
         # 'custom:total_files_uploaded': '0',  # optionally reset
-        'custom:max_files_allowed': '8',
-        'custom:max_pages_allowed': '10',
-        'custom:max_size_allowed_MB': '25'
+        'custom:max_files_allowed': '9999999',
+        'custom:max_pages_allowed': '100',
+        'custom:max_size_allowed_MB': '100'
     },
     'AmazonUsers': {
         # 'custom:first_sign_in': 'true',
         # 'custom:total_files_uploaded': '0',  # optionally reset
-        'custom:max_files_allowed': '15',
-        'custom:max_pages_allowed': '10',
-        'custom:max_size_allowed_MB': '25'
+        'custom:max_files_allowed': '9999999',
+        'custom:max_pages_allowed': '100',
+        'custom:max_size_allowed_MB': '100'
     },
     'AdminUsers': {
         # 'custom:first_sign_in': 'true',
         # 'custom:total_files_uploaded': '0',  # optionally reset
-        'custom:max_files_allowed': '100',
-        'custom:max_pages_allowed': '2500',
-        'custom:max_size_allowed_MB': '1000'
+        'custom:max_files_allowed': '9999999',
+        'custom:max_pages_allowed': '100',
+        'custom:max_size_allowed_MB': '100'
     }
 }
 
