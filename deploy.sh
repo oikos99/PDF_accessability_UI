@@ -450,14 +450,22 @@ fi
 BACKEND_ENVIRONMENT="$BACKEND_ENVIRONMENT"'}'
 
 # Backend buildspec
-BACKEND_SOURCE='{
-  "type":"GITHUB",
-  "location":"https://github.com/ASUCICREPO/PDF_accessability_UI.git",
-  "buildspec":"buildspec.yml"
-}'
+#BACKEND_SOURCE='{
+#  "type":"GITHUB",
+#  "location":"https://github.com/ASUCICREPO/PDF_accessability_UI.git",
+#  "buildspec":"buildspec.yml"
+#}'
+#
+#ARTIFACTS='{"type":"NO_ARTIFACTS"}'
+#SOURCE_VERSION="main"
+UI_REPO_URL="${UI_REPO_URL:-https://github.com/oikos99/PDF_accessability_UI.git}"
+UI_BRANCH="${UI_BRANCH:-uci-single-html-output}"
 
+BACKEND_SOURCE='{ "type":"GITHUB", "location":"'"$UI_REPO_URL"'", "buildspec":"buildspec.yml" }'
 ARTIFACTS='{"type":"NO_ARTIFACTS"}'
-SOURCE_VERSION="main"
+SOURCE_VERSION="$UI_BRANCH"
+
+
 
 echo "Creating Backend CodeBuild project '$BACKEND_PROJECT_NAME'..."
 aws codebuild create-project \

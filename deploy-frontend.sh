@@ -161,14 +161,21 @@ echo "🔍 Debug: Environment variables JSON:"
 echo "$FRONTEND_ENVIRONMENT" | jq .
 
 # Frontend buildspec
-FRONTEND_SOURCE='{
-  "type":"GITHUB",
-  "location":"https://github.com/ASUCICREPO/PDF_accessability_UI.git",
-  "buildspec":"buildspec-frontend.yml"
-}'
+#FRONTEND_SOURCE='{
+#  "type":"GITHUB",
+#  "location":"https://github.com/ASUCICREPO/PDF_accessability_UI.git",
+#  "buildspec":"buildspec-frontend.yml"
+#}'
+#
+#ARTIFACTS='{"type":"NO_ARTIFACTS"}'
+#SOURCE_VERSION="main"
+UI_REPO_URL="${UI_REPO_URL:-https://github.com/oikos99/PDF_accessability_UI.git}"
+UI_BRANCH="${UI_BRANCH:-uci-single-html-output}"
 
+FRONTEND_SOURCE='{ "type":"GITHUB", "location":"'"$UI_REPO_URL"'", "buildspec":"buildspec-frontend.yml" }'
 ARTIFACTS='{"type":"NO_ARTIFACTS"}'
-SOURCE_VERSION="main"
+SOURCE_VERSION="$UI_BRANCH"
+
 
 echo "Creating Frontend CodeBuild project '$FRONTEND_PROJECT_NAME'..."
 aws codebuild create-project \
