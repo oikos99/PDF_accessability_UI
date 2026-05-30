@@ -148,7 +148,10 @@ const ProcessingContainer = ({
             sanitized = sanitized.replace(/^_+|_+$/g, '');
             return sanitized;
           };
-          objectKey = `remediated/final_${sanitizeForS3(updatedFilename.replace('.pdf', '.zip'))}`;
+          // objectKey = `remediated/final_${sanitizeForS3(updatedFilename.replace('.pdf', '.zip'))}`;
+          objectKey = `remediated/${sanitizeForS3(
+                        updatedFilename.replace(/\.pdf$/i, '.html')
+                      )}`;
         } else {
           // PDF format uses original filename without extra sanitization
           objectKey = `result/COMPLIANT_${updatedFilename}`;
@@ -163,9 +166,12 @@ const ProcessingContainer = ({
             Key: objectKey,
           })
         );
+        // const desiredFilename = selectedFormat === 'html'
+        //   ? `final_${originalFileName.replace('.pdf', '.zip')}`
+        //   : `COMPLIANT_${originalFileName}`;
         const desiredFilename = selectedFormat === 'html'
-          ? `final_${originalFileName.replace('.pdf', '.zip')}`
-          : `COMPLIANT_${originalFileName}`;
+                                          ? originalFileName.replace(/\.pdf$/i, '.html')
+                                          : `COMPLIANT_${originalFileName}`;
 
         const url = await generatePresignedUrl(selectedBucket, objectKey, desiredFilename);
 
